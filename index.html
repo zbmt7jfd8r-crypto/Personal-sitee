@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Airina Suleimenova</title>
-<meta name="description" content="">
+<meta name="description" content="Личный сайт студентки KBTU: образование, интересы и планы на магистратуру в Корее.">
 <style>
 :root{
   --bg:#fff5f7; --surface:#ffffff; --ink:#3b2230; --muted:#7a5a68;
@@ -60,7 +60,7 @@ footer{max-width:880px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
 
 <header>
   <div class="bar">
-    <nav aria-label="Main" id="nav-label">
+    <nav data-aria="aria_nav" aria-label="Меню">
       <ul>
         <li><a href="#home" data-i="nav_home"></a></li>
         <li><a href="#education" data-i="nav_edu"></a></li>
@@ -71,7 +71,7 @@ footer{max-width:880px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
       </ul>
     </nav>
     <div class="tools">
-      <div role="group" aria-label="Language" id="langs">
+      <div role="group" data-aria="aria_lang" aria-label="Язык" id="langs">
         <button type="button" data-lang="kk" lang="kk">ҚАЗ</button>
         <button type="button" data-lang="ru" lang="ru">РУС</button>
         <button type="button" data-lang="en" lang="en">ENG</button>
@@ -82,6 +82,7 @@ footer{max-width:880px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
 </header>
 
 <main>
+  <noscript><p>Включите JavaScript / JavaScript қосыңыз / Please enable JavaScript.</p></noscript>
   <div class="hero" id="home">
     <div class="hero-text">
       <p class="hello" lang="ko">안녕하세요!</p>
@@ -132,6 +133,7 @@ footer{max-width:880px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
 const T = {
   ru:{ title:"Айрина Сулейменова — личный сайт", desc:"Личный сайт студентки KBTU: образование, интересы и планы на магистратуру в Корее.",
     nav_act:"Деятельность", act_title:"Центральная избирательная комиссия KBTU", act_text:"Член комиссии: волонтёрство и организационная работа.", photo_alt:"Фото Айрины Сулейменовой",
+    aria_nav:"Меню", aria_lang:"Язык",
     nav_home:"Главная", nav_edu:"Образование", nav_int:"Интересы", nav_plans:"Планы", nav_contact:"Контакты",
     petals:"Лепестки", name:"Айрина Сулейменова",
     intro:"Учусь на 3 курсе по специальности Information Systems в KBTU. Изучаю корейский язык и смотрю аниме.",
@@ -143,6 +145,7 @@ const T = {
     footer:"© 2026 Айрина Сулейменова" },
   kk:{ title:"Айрина Сүлейменова — жеке сайт", desc:"KBTU студентінің жеке сайты: білімі, қызығушылықтары және Кореядағы магистратураға арналған жоспарлары.",
     nav_act:"Қызметі", act_title:"KBTU Орталық сайлау комиссиясы", act_text:"Комиссия мүшесі: волонтерлік және ұйымдастыру жұмыстары.", photo_alt:"Айрина Сүлейменованың фотосуреті",
+    aria_nav:"Мәзір", aria_lang:"Тіл",
     nav_home:"Басты бет", nav_edu:"Білім", nav_int:"Қызығушылықтар", nav_plans:"Жоспарлар", nav_contact:"Байланыс",
     petals:"Жапырақтар", name:"Айрина Сүлейменова",
     intro:"KBTU-да Information Systems мамандығы бойынша 3-курста оқимын. Корей тілін үйреніп, аниме көремін.",
@@ -154,6 +157,7 @@ const T = {
     footer:"© 2026 Айрина Сүлейменова" },
   en:{ title:"Airina Suleimenova — personal website", desc:"Personal website of a KBTU student: education, interests and plans for a master's degree in Korea.",
     nav_act:"Activities", act_title:"KBTU Central Election Commission", act_text:"Commission member: volunteering and organizational work.", photo_alt:"Photo of Airina Suleimenova",
+    aria_nav:"Menu", aria_lang:"Language",
     nav_home:"Home", nav_edu:"Education", nav_int:"Interests", nav_plans:"Plans", nav_contact:"Contact",
     petals:"Petals", name:"Airina Suleimenova",
     intro:"I am a third-year Information Systems student at KBTU. I study Korean and enjoy watching anime.",
@@ -172,6 +176,7 @@ function setLang(l){
   document.title = d.title;
   document.querySelector('meta[name="description"]').content = d.desc;
   document.querySelectorAll("[data-i]").forEach(el => { el.textContent = d[el.dataset.i]; });
+  document.querySelectorAll("[data-aria]").forEach(el => { el.setAttribute("aria-label", d[el.dataset.aria]); });
   document.querySelectorAll("[data-alt]").forEach(el => { el.alt = d[el.dataset.alt]; });
   document.querySelectorAll("#langs button").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
@@ -182,7 +187,8 @@ document.querySelectorAll("#langs button").forEach(b =>
 
 let saved = null;
 try { saved = localStorage.getItem("lang"); } catch(e) {}
-setLang(saved || "ru");
+const nav = (navigator.language || "ru").slice(0,2);
+setLang(saved || (T[nav] ? nav : "ru"));
 
 /* sakura petals (off if the visitor prefers reduced motion) */
 const box = document.getElementById("petals");

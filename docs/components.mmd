@@ -1,0 +1,24 @@
+classDiagram
+    class Page {
+      header nav
+      hero
+      sections
+      footer
+    }
+    class Translations {
+      kk
+      ru
+      en
+    }
+    class LanguageSwitcher {
+      setLang(code)
+      saveLanguage()
+    }
+    class PetalsEffect {
+      createPetals()
+      toggle()
+      respectReducedMotion()
+    }
+    Page --> LanguageSwitcher : uses
+    LanguageSwitcher --> Translations : reads
+    Page --> PetalsEffect : decorates

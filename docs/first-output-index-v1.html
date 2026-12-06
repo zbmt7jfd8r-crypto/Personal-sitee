@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airina Suleimenova</title>
+<meta name="description" content="">
+<style>
+:root{
+  --bg:#fff5f7; --surface:#ffffff; --ink:#3b2230; --muted:#7a5a68;
+  --pink:#f4a6bd; --pink-d:#b83b68; --line:#f3cfdb; --petal:#f7b7cb;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#241219; --surface:#33202a; --ink:#fbe9ef; --muted:#d3aebb;
+    --pink:#e58aa8; --pink-d:#ffa6c3; --line:#5a3646; --petal:#d9779a;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.2}
+a{color:var(--pink-d)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink-d);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+nav a{text-decoration:none;color:var(--ink);padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--pink-d)}
+.tools{display:flex;gap:6px;align-items:center}
+.tools button{font:inherit;font-size:15px;cursor:pointer;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px}
+.tools button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#3b2230}
+main{max-width:880px;margin:0 auto;padding:0 20px 40px;position:relative;z-index:1}
+.hero{padding:64px 0 40px}
+.hello{font-size:clamp(44px,12vw,88px);margin:0;color:var(--pink-d);font-family:"Malgun Gothic","Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-weight:700;line-height:1.1}
+.hero h1{font-size:clamp(28px,6vw,44px);margin:12px 0 8px}
+.hero p{max-width:34em;margin:0;color:var(--muted);font-size:19px}
+section{padding:28px 0;border-top:1px solid var(--line)}
+section h2{font-size:28px;margin:0 0 14px}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--pink)}
+.tl li{margin:0 0 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:-30px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--pink-d)}
+.tl strong{display:block}
+.tl span{color:var(--muted)}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.tags li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 16px}
+footer{max-width:880px;margin:0 auto;padding:20px;color:var(--muted);font-size:15px;position:relative;z-index:1}
+#petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.petal{position:absolute;top:-30px;width:14px;height:11px;background:var(--petal);opacity:.75;
+  border-radius:150% 0 150% 0;animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translate3d(0,-30px,0) rotate(0)}
+  50%{transform:translate3d(40px,55vh,0) rotate(200deg)}
+  100%{transform:translate3d(-20px,110vh,0) rotate(420deg)}
+}
+@media (prefers-reduced-motion:reduce){#petals{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+
+<header>
+  <div class="bar">
+    <nav aria-label="Main" id="nav-label">
+      <ul>
+        <li><a href="#home" data-i="nav_home"></a></li>
+        <li><a href="#education" data-i="nav_edu"></a></li>
+        <li><a href="#interests" data-i="nav_int"></a></li>
+        <li><a href="#plans" data-i="nav_plans"></a></li>
+        <li><a href="#contact" data-i="nav_contact"></a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <div role="group" aria-label="Language" id="langs">
+        <button type="button" data-lang="kk" lang="kk">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru">РУС</button>
+        <button type="button" data-lang="en" lang="en">ENG</button>
+      </div>
+      <button type="button" id="petalBtn" aria-pressed="true" data-i="petals"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <p class="hello" lang="ko">안녕하세요!</p>
+    <h1 data-i="name"></h1>
+    <p data-i="intro"></p>
+  </div>
+
+  <section id="education">
+    <h2 data-i="nav_edu"></h2>
+    <ul class="tl">
+      <li><strong>KBTU</strong><span data-i="kbtu"></span></li>
+      <li><strong data-i="school_name"></strong><span data-i="school"></span></li>
+    </ul>
+  </section>
+
+  <section id="interests">
+    <h2 data-i="nav_int"></h2>
+    <ul class="tags">
+      <li data-i="int_ko"></li>
+      <li data-i="int_anime"></li>
+    </ul>
+  </section>
+
+  <section id="plans">
+    <h2 data-i="nav_plans"></h2>
+    <p data-i="plans"></p>
+  </section>
+
+  <section id="contact">
+    <h2 data-i="nav_contact"></h2>
+    <p data-i="privacy"></p>
+    <!-- TODO: add a safe contact link here, e.g. <a href="https://t.me/USERNAME">Telegram</a> -->
+  </section>
+</main>
+
+<footer><small data-i="footer"></small></footer>
+
+<script>
+const T = {
+  ru:{ title:"Айрина Сулейменова — личный сайт", desc:"Личный сайт студентки KBTU: образование, интересы и планы на магистратуру в Корее.",
+    nav_home:"Главная", nav_edu:"Образование", nav_int:"Интересы", nav_plans:"Планы", nav_contact:"Контакты",
+    petals:"Лепестки", name:"Айрина Сулейменова",
+    intro:"Учусь на 3 курсе по специальности Information Systems в KBTU. Изучаю корейский язык и смотрю аниме.",
+    kbtu:"Information Systems, 3 курс", school_name:"Школа им. Ш. Смагулова",
+    school:"Алматы, выпуск 2024 года",
+    int_ko:"Корейский язык", int_anime:"Аниме",
+    plans:"Планирую поступать в магистратуру в Корее.",
+    privacy:"На сайте публикуется только открытая информация. Номер телефона, адрес, оценки и документы не публикуются.",
+    footer:"© 2026 Айрина Сулейменова" },
+  kk:{ title:"Айрина Сүлейменова — жеке сайт", desc:"KBTU студентінің жеке сайты: білімі, қызығушылықтары және Кореядағы магистратураға арналған жоспарлары.",
+    nav_home:"Басты бет", nav_edu:"Білім", nav_int:"Қызығушылықтар", nav_plans:"Жоспарлар", nav_contact:"Байланыс",
+    petals:"Жапырақтар", name:"Айрина Сүлейменова",
+    intro:"KBTU-да Information Systems мамандығы бойынша 3-курста оқимын. Корей тілін үйреніп, аниме көремін.",
+    kbtu:"Information Systems, 3-курс", school_name:"Ш. Смағұлов атындағы мектеп",
+    school:"Алматы, 2024 жылы бітірген",
+    int_ko:"Корей тілі", int_anime:"Аниме",
+    plans:"Кореядағы магистратураға түсуді жоспарлап жүрмін.",
+    privacy:"Сайтта тек ашық ақпарат жарияланады. Телефон нөмірі, мекенжай, бағалар және құжаттар жарияланбайды.",
+    footer:"© 2026 Айрина Сүлейменова" },
+  en:{ title:"Airina Suleimenova — personal website", desc:"Personal website of a KBTU student: education, interests and plans for a master's degree in Korea.",
+    nav_home:"Home", nav_edu:"Education", nav_int:"Interests", nav_plans:"Plans", nav_contact:"Contact",
+    petals:"Petals", name:"Airina Suleimenova",
+    intro:"I am a third-year Information Systems student at KBTU. I study Korean and enjoy watching anime.",
+    kbtu:"Information Systems, 3rd year", school_name:"Sh. Smagulov School",
+    school:"Almaty, class of 2024",
+    int_ko:"Korean language", int_anime:"Anime",
+    plans:"I plan to apply for a master's program in Korea.",
+    privacy:"Only public information is published on this site. Phone number, address, grades and documents are not published.",
+    footer:"© 2026 Airina Suleimenova" }
+};
+
+function setLang(l){
+  if(!T[l]) l = "ru";
+  const d = T[l];
+  document.documentElement.lang = l;
+  document.title = d.title;
+  document.querySelector('meta[name="description"]').content = d.desc;
+  document.querySelectorAll("[data-i]").forEach(el => { el.textContent = d[el.dataset.i]; });
+  document.querySelectorAll("#langs button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  try { localStorage.setItem("lang", l); } catch(e) {}
+}
+document.querySelectorAll("#langs button").forEach(b =>
+  b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+let saved = null;
+try { saved = localStorage.getItem("lang"); } catch(e) {}
+setLang(saved || "ru");
+
+/* sakura petals (off if the visitor prefers reduced motion) */
+const box = document.getElementById("petals");
+const btn = document.getElementById("petalBtn");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!reduce){
+  for(let i=0;i<14;i++){
+    const p = document.createElement("span");
+    p.className = "petal";
+    p.style.left = (Math.random()*100) + "vw";
+    p.style.animationDuration = (9 + Math.random()*9) + "s";
+    p.style.animationDelay = (-Math.random()*14) + "s";
+    p.style.transform = "scale(" + (0.7 + Math.random()*0.8) + ")";
+    box.appendChild(p);
+  }
+}
+btn.addEventListener("click", () => {
+  const on = btn.getAttribute("aria-pressed") === "true";
+  btn.setAttribute("aria-pressed", String(!on));
+  box.style.display = on ? "none" : "";
+});
+if(reduce) btn.hidden = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+sequenceDiagram
+    actor Visitor
+    participant Page as index.html
+    participant JS as setLang()
+    participant Store as localStorage
+    Visitor->>Page: Open site
+    Page->>Store: Read saved language
+    Store-->>Page: kk / ru / en or nothing
+    Page->>JS: setLang(saved or browser language or ru)
+    JS->>Page: Fill all data-i texts, title, meta, html lang
+    Visitor->>Page: Click language button
+    Page->>JS: setLang(selected)
+    JS->>Page: Update texts and aria-pressed
+    JS->>Store: Save language (try/catch)
